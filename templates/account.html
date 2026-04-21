@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Account | Leave Management{% endblock %}
+
+{% block content %}
+
+
+{% if current_user.role == "hr" %}
+<section class="split-layout">
+  <article class="form-card reveal-slide tilt-card reveal-on-scroll">
+    <div class="card-symbol">HR</div>
+    <h3>Update HR Name</h3>
+    <form method="post" action="{{ url_for('update_profile') }}" class="form-grid">
+      <label>
+        <span>HR Name</span>
+        <input type="text" name="hr_name" value="{{ current_user.name }}" required>
+      </label>
+      <button type="submit" class="primary-button">Save HR Name</button>
+    </form>
+  </article>
+
+  <article class="form-card fade-up tilt-card reveal-on-scroll">
+    <div class="card-symbol">PW</div>
+    <h3>Change HR Password</h3>
+    <form method="post" action="{{ url_for('update_password') }}" class="form-grid">
+      <label>
+        <span>Current Password</span>
+        <input type="password" name="current_password" required>
+      </label>
+      <label>
+        <span>New Password</span>
+        <input type="password" name="new_password" minlength="5" required>
+      </label>
+      <label>
+        <span>Confirm Password</span>
+        <input type="password" name="confirm_password" minlength="5" required>
+      </label>
+      <button type="submit" class="primary-button">Save New Password</button>
+    </form>
+  </article>
+</section>
+{% else %}
+<section class="split-layout">
+  <article class="form-card reveal-slide tilt-card reveal-on-scroll">
+    <div class="card-symbol">ID</div>
+    <h3>Update My Username</h3>
+    
+    <form method="post" action="{{ url_for('update_profile') }}" class="form-grid">
+      <label>
+        <span>Employee ID</span>
+        <input type="text" value="{{ current_user.employee_id }}" disabled>
+      </label>
+      <label>
+        <span>Username</span>
+        <input type="text" name="username" value="{{ current_user.username }}" required>
+      </label>
+      <button type="submit" class="primary-button">Save Username</button>
+    </form>
+  </article>
+
+  <article class="form-card fade-up tilt-card reveal-on-scroll">
+    <div class="card-symbol">PW</div>
+    <h3>Change My Password</h3>
+   
+    <form method="post" action="{{ url_for('update_password') }}" class="form-grid">
+      <label>
+        <span>Current Password</span>
+        <input type="password" name="current_password" required>
+      </label>
+      <label>
+        <span>New Password</span>
+        <input type="password" name="new_password" minlength="5" required>
+      </label>
+      <label>
+        <span>Confirm Password</span>
+        <input type="password" name="confirm_password" minlength="5" required>
+      </label>
+      <button type="submit" class="primary-button">Save New Password</button>
+    </form>
+  </article>
+</section>
+{% endif %}
+
+{% endblock %}

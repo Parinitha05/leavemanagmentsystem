@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Leave Management System{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+  <div class="page-glow page-glow-three"></div>
+
+  {% if hide_shell %}
+    <main class="auth-layout">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <section class="flash-stack auth-flash-stack">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }} fade-in">{{ message }}</div>
+            {% endfor %}
+          </section>
+        {% endif %}
+      {% endwith %}
+      {{ self.content() }}
+    </main>
+  {% else %}
+    <div class="app-shell">
+      <aside class="sidebar reveal-slide">
+        <div class="brand-mark">LM</div>
+        <h1>Leave Manager</h1>
+        <p>Role-based leave tracking for a small office.</p>
+
+        <nav class="nav-links">
+          {% if current_user and current_user.role == "hr" %}
+            <a href="{{ url_for('home') }}" class="{% if page == 'home' %}active{% endif %}">
+              <span class="nav-icon">H</span>
+              <span>Home</span>
+            </a>
+            <a href="{{ url_for('employees') }}" class="{% if page == 'employees' %}active{% endif %}">
+              <span class="nav-icon">E</span>
+              <span>Employees</span>
+            </a>
+            <a href="{{ url_for('hr_dashboard') }}" class="{% if page == 'hr' %}active{% endif %}">
+              <span class="nav-icon">A</span>
+              <span>HR Approval</span>
+            </a>
+            <a href="{{ url_for('account') }}" class="{% if page == 'account' %}active{% endif %}">
+              <span class="nav-icon">P</span>
+              <span>Account</span>
+            </a>
+          {% elif current_user and current_user.role == "employee" %}
+            <a href="{{ url_for('leaves') }}" class="{% if page == 'leaves' %}active{% endif %}">
+              <span class="nav-icon">L</span>
+              <span>My Leave</span>
+            </a>
+            <a href="{{ url_for('account') }}" class="{% if page == 'account' %}active{% endif %}">
+              <span class="nav-icon">P</span>
+              <span>Account</span>
+            </a>
+          {% endif %}
+        </nav>
+      </aside>
+
+      <main class="content-area">
+        <section class="top-ribbon fade-in">
+          <div>
+            <span class="top-ribbon-label">Signed In</span>
+            <strong>{{ current_user.name }}</strong>
+          </div>
+          <div class="top-ribbon-actions">
+            <button id="theme-toggle" class="mini-button">Theme</button>
+            <div class="top-ribbon-chip">
+              {% if current_user.role == "hr" %}HR Portal{% else %}Employee Portal{% endif %}
+            </div>
+            <a class="logout-link" href="{{ url_for('logout') }}">Logout</a>
+          </div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <section class="flash-stack">
+              {% for category, message in messages %}
+                <div class="flash flash-{{ category }} fade-in">{{ message }}</div>
+              {% endfor %}
+            </section>
+          {% endif %}
+        {% endwith %}
+
+        {{ self.content() }}
+      </main>
+    </div>
+  {% endif %}
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

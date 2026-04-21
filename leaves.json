@@ -1,0 +1,28 @@
+{
+  "employees": [
+    {
+      "id": "1",
+      "name": "Kiran",
+      "username": "emp1",
+      "total_leave": 6,
+      "remaining": 3,
+      "password_hash": "scrypt:32768:8:1$jiiguMsUMluQDheL$195c31ca62fd58c25a14d22e8414528b03d3147011e2b99fa2bef30187ed57b4088fd05a4464fbc8c569b132d88901388cec2c35290e12ddc052ae5275c053fa"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "1",
+      "employee_id": "1",
+      "type": "Sick",
+      "start": "2026-04-21",
+      "end": "2026-04-23",
+      "days": 3,
+      "status": "Approved"
+    }
+  ],
+  "hr_account": {
+    "username": "hr",
+    "password_hash": "scrypt:32768:8:1$6JCPq39EgsgcOY2U$f0653c7befed6d1fbd513760da84cc193e048e1f3d41a36e5cc40a1e4a07ff559c5204af0a43fef6b467c554f218b8af342819472d0b308212b75a9fafffaebc",
+    "name": "HR Manager"
+  }
+}

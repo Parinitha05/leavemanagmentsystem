@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Employees | Leave Management{% endblock %}
+
+{% block content %}
+<section class="page-header fade-in tilt-card">
+  <span class="eyebrow">Employee Management</span>
+  <h2>Employee List</h2>
+</section>
+
+<section class="split-layout">
+  <article class="form-card reveal-slide tilt-card reveal-on-scroll">
+    <div class="card-symbol">+</div>
+    <h3>Add Employee</h3>
+    <form method="post" class="form-grid">
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" placeholder="Enter employee name" required>
+      </label>
+
+      <label>
+        <span>Total Leave</span>
+        <input type="number" name="total_leave" min="0" placeholder="20" required>
+      </label>
+
+      <button type="submit" class="primary-button">Save Employee</button>
+    </form>
+  </article>
+
+  <article class="table-card fade-up tilt-card reveal-on-scroll">
+    <div class="card-heading">
+      <h3>Employee List</h3>
+      <span>{{ total_employees }} total</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Total Leave</th>
+            <th>Remaining</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for employee in employees %}
+          <tr>
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.username }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.total_leave }}</td>
+            <td>{{ employee.remaining }}</td>
+            <td>
+              <div class="action-row">
+                <button
+                  type="button"
+                  class="mini-button edit-button employee-edit-trigger"
+                  data-employee-id="{{ employee.id }}"
+                  data-employee-name="{{ employee.name }}"
+                  data-employee-total-leave="{{ employee.total_leave }}">
+                  Edit
+                </button>
+
+                <form method="post" action="{{ url_for('delete_employee', employee_id=employee.id) }}">
+                  <button
+                    type="submit"
+                    class="mini-button reject-button"
+                    onclick="return confirm('Delete this employee?');">
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="empty-state">No employees added yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      {% if current_page > 1 %}
+        <a href="{{ url_for('employees', page=current_page - 1) }}" class="page-btn">Previous</a>
+      {% endif %}
+
+      {% for p in range(1, total_pages + 1) %}
+        <a href="{{ url_for('employees', page=p) }}" class="page-btn {% if p == current_page %}active{% endif %}">
+          {{ p }}
+        </a>
+      {% endfor %}
+
+      {% if current_page < total_pages %}
+        <a href="{{ url_for('employees', page=current_page + 1) }}" class="page-btn">Next</a>
+      {% endif %}
+    </div>
+  </article>
+</section>
+
+<div class="modal-backdrop" id="employee-edit-backdrop" hidden></div>
+<section class="modal-shell" id="employee-edit-modal" hidden aria-hidden="true">
+  <article class="form-card tilt-card modal-card">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">Quick Edit</span>
+        <h3>Edit Employee</h3>
+      </div>
+      <button type="button" class="modal-close mini-button" id="employee-edit-close" aria-label="Close edit employee popup">
+        Close
+      </button>
+    </div>
+
+    <form method="post" class="form-grid" id="employee-edit-form">
+      <label>
+        <span>Employee ID</span>
+        <input type="text" id="employee-edit-id" disabled>
+      </label>
+
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" id="employee-edit-name" required>
+      </label>
+
+      <label>
+        <span>Total Leave</span>
+        <input type="number" name="total_leave" id="employee-edit-total-leave" min="0" required>
+      </label>
+
+      <div class="modal-actions">
+        <button type="submit" class="primary-button">Save Changes</button>
+        <button type="button" class="mini-button modal-secondary" id="employee-edit-cancel">Cancel</button>
+      </div>
+    </form>
+  </article>
+</section>
+{% endblock %}

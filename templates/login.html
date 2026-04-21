@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Leave Management{% endblock %}
+
+{% block content %}
+<section class="login-shell fade-in">
+  
+
+  <section class="login-grid">
+    <article class="login-card tilt-card reveal-on-scroll">
+      <div class="card-symbol">HR</div>
+      <h3>HR Login</h3>
+      <form method="post" class="form-grid">
+        <input type="hidden" name="login_type" value="hr">
+        <label>
+          <span>Username</span>
+          <input type="text" name="username" placeholder="{{ default_hr_username }}" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" placeholder="Enter HR password" required>
+        </label>
+        <button type="submit" class="primary-button">Login As HR</button>
+      </form>
+    </article>
+
+    <article class="login-card tilt-card reveal-on-scroll">
+      <div class="card-symbol">EM</div>
+      <h3>Employee Login</h3>
+      <form method="post" class="form-grid">
+        <input type="hidden" name="login_type" value="employee">
+        <label>
+          <span>Username Or Employee ID</span>
+          <input type="text" name="employee_login" placeholder="emp3 or 3" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" placeholder="Enter your password" required>
+        </label>
+        <button type="submit" class="primary-button">Login As Employee</button>
+      </form>
+    </article>
+  </section>
+</section>
+{% endblock %}

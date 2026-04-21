@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Leave Management{% endblock %}
+
+{% block content %}
+<section class="hero-panel fade-in tilt-card">
+  <div>
+    <span class="eyebrow">Home Page</span>
+    <h2>Employee leave management.</h2>
+    <p>Track employee leaves and settings up to date from one place.</p>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-icon hero-icon-one">LV</div>
+    <div class="hero-icon hero-icon-two">OK</div>
+    <div class="hero-icon hero-icon-three">HR</div>
+    <div class="hero-orb"></div>
+  </div>
+</section>
+
+<section class="stats-grid stagger-group">
+  <article class="stat-card stat-card-blue stagger-item tilt-card">
+    <span class="stat-icon">E</span>
+    <span>Total Employees</span>
+    <strong>{{ total_employees }}</strong>
+  </article>
+  <article class="stat-card stat-card-coral stagger-item tilt-card">
+    <span class="stat-icon">L</span>
+    <span>Leave Requests</span>
+    <strong>{{ total_requests }}</strong>
+  </article>
+  <article class="stat-card stat-card-gold stagger-item tilt-card">
+    <span class="stat-icon">D</span>
+    <span>Approved Days</span>
+    <strong>{{ total_days }}</strong>
+  </article>
+  <article class="stat-card stat-card-teal stagger-item tilt-card">
+    <span class="stat-icon">R</span>
+    <span>Remaining Balance</span>
+    <strong>{{ total_remaining }}</strong>
+  </article>
+</section>
+
+<section class="panel-grid">
+  <article class="panel-card panel-employees fade-up tilt-card reveal-on-scroll">
+    <div class="panel-icon">EM</div>
+    <span class="panel-tag">Employees</span>
+    <h3>Add staff and review leave balances.</h3>
+    <a class="action-link" href="{{ url_for('employees') }}">Open Employees</a>
+  </article>
+
+  <article class="panel-card panel-hr fade-up tilt-card reveal-on-scroll">
+    <div class="panel-icon">HR</div>
+    <span class="panel-tag">HR</span>
+    <h3>Approve or reject pending requests.</h3>
+    <a class="action-link" href="{{ url_for('hr_dashboard') }}">Open HR Approval</a>
+  </article>
+</section>
+{% endblock %}

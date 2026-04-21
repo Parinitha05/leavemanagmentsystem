@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Employee{% endblock %}
+
+{% block content %}
+<section class="page-header fade-in tilt-card">
+  <span class="eyebrow">Edit Employee</span>
+  <h2>Update employee details</h2>
+</section>
+
+<section class="split-layout">
+  <article class="form-card reveal-slide tilt-card">
+    <div class="card-symbol">Edit</div>
+    <h3>Edit Employee</h3>
+
+    <form method="post" class="form-grid">
+      <label>
+        <span>Username</span>
+        <input type="text" value="{{ employee.username }}" disabled>
+      </label>
+
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" value="{{ employee.name }}" required>
+      </label>
+
+      <label>
+        <span>Total Leave</span>
+        <input type="number" name="total_leave" value="{{ employee.total_leave }}" min="0" required>
+      </label>
+
+      <button type="submit" class="primary-button">Update Employee</button>
+
+      <a href="{{ url_for('employees') }}" class="action-link" style="margin-top: 10px; display: inline-block;">
+        Cancel
+      </a>
+    </form>
+  </article>
+</section>
+{% endblock %}
